@@ -70,6 +70,11 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     transition: transform 0.2s, box-shadow 0.2s;
     display: flex;
     flex-direction: column;
+    animation: cardAppear 0.3s ease-out;
+}
+@keyframes cardAppear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 .card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
 .card-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; padding: 12px 12px 0; }
@@ -229,13 +234,21 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     .tabs { flex-direction: column; }
     .tab-btn { width: 100%; }
 }
+.results-counter {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 8px;
+    margin-bottom: 8px;
+}
 </style>
 </head>
 <body>
 <header>
     <h1>🎮 Библиотека пройденных игр</h1>
     <p id="stats">Загрузка...</p>
-    <button id="themeToggle">🌞 Тема</button>
+    <button id="themeToggle" aria-label="Переключить тему">🌞 Тема</button>
     <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('games')">🎮 Все игры</button>
         <button class="tab-btn" onclick="switchTab('stats')">📊 Статистика</button>
@@ -281,7 +294,7 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     <div class="review-container">
         <div class="review-header">
             <h2 id="reviewTitle">Название игры</h2>
-            <button id="closeReview">✕ Закрыть</button>
+            <button id="closeReview" aria-label="Закрыть обзор">✕ Закрыть</button>
         </div>
         <div id="reviewContent"></div>
     </div>
@@ -737,6 +750,19 @@ Bloodborne на ПК…
 let games = GAMES_DATA;
 let currentFilter = {verdict: '', genre: '', search: '', sort: 'date-desc'};
 
+// Восстановление фильтров из localStorage
+const savedFilter = localStorage.getItem('gameFilter');
+if (savedFilter) {
+    try {
+        const parsed = JSON.parse(savedFilter);
+        currentFilter = { ...currentFilter, ...parsed };
+    } catch(e) {}
+}
+
+function saveFilter() {
+    localStorage.setItem('gameFilter', JSON.stringify(currentFilter));
+}
+
 function fmtVerdict(v) {
     if (!v) return '';
     const key = v.toLowerCase().trim();
@@ -768,11 +794,21 @@ function getInitials(name) {
     return words.map(w => w[0]).join('').toUpperCase().slice(0, 2);
 }
 
+function getAccentColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#7c5cff';
+}
+
 function renderGames(list) {
     const grid = document.getElementById('gamesGrid');
     grid.innerHTML = '';
+    
+    const counter = document.createElement('div');
+    counter.className = 'results-counter';
+    counter.textContent = `Найдено: ${list.length} игр`;
+    grid.appendChild(counter);
+    
     if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Ничего не найдено 😕</p>';
+        grid.innerHTML += '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Ничего не найдено 😕</p>';
         return;
     }
     list.forEach(g => {
@@ -867,6 +903,10 @@ function populateGenres(list) {
         opt.textContent = genre;
         select.appendChild(opt);
     });
+    // Восстанавливаем выбранный жанр
+    if (currentFilter.genre && genres.includes(currentFilter.genre)) {
+        select.value = currentFilter.genre;
+    }
 }
 
 function filterAndRender() {
@@ -903,6 +943,7 @@ function filterAndRender() {
         return 0;
     });
     renderGames(filtered);
+    updateStats(filtered);
 }
 
 function initTheme() {
@@ -929,8 +970,7 @@ function updateThemeIcon(theme) {
 }
 
 function getThemeColor() {
-    const theme = document.documentElement.getAttribute('data-theme');
-    return theme === 'dark' ? '#aaa' : '#333';
+    return getAccentColor();
 }
 
 function getGridColor() {
@@ -994,30 +1034,36 @@ function renderStatistics() {
     games.forEach(g => { if (g.date) { const year = g.date.split('.').pop(); yearCount[year] = (yearCount[year] || 0) + 1; } });
     new Chart(document.getElementById('yearChart'), {
         type: 'line',
-        data: { labels: Object.keys(yearCount).sort(), datasets: [{ label: 'Игр пройдено', data: Object.keys(yearCount).sort().map(y => yearCount[y]), borderColor: getThemeColor() === '#aaa' ? '#7c5cff' : '#667eea', backgroundColor: getThemeColor() === '#aaa' ? 'rgba(124, 92, 255, 0.2)' : 'rgba(102, 126, 234, 0.2)', fill: true, tension: 0.4 }] },
-        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: getGridColor() }, ticks: { color: getThemeColor() } }, x: { grid: { display: false }, ticks: { color: getThemeColor() } } } }
+        data: { labels: Object.keys(yearCount).sort(), datasets: [{ label: 'Игр пройдено', data: Object.keys(yearCount).sort().map(y => yearCount[y]), borderColor: getAccentColor(), backgroundColor: isDark ? 'rgba(124, 92, 255, 0.2)' : 'rgba(102, 126, 234, 0.2)', fill: true, tension: 0.4 }] },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: getGridColor() }, ticks: { color: txtColor } }, x: { grid: { display: false }, ticks: { color: txtColor } } } }
     });
     const genreHours = {};
     games.forEach(g => { const genre = g.genre || 'Без жанра'; genreHours[genre] = (genreHours[genre] || 0) + (parseFloat(g.hours) || 0); });
     new Chart(document.getElementById('hoursChart'), {
         type: 'bar',
         data: { labels: Object.keys(genreHours), datasets: [{ label: 'Часов', data: Object.values(genreHours), backgroundColor: '#764ba2' }] },
-        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-secondary') } }, x: { ticks: { color: getThemeColor() } } } }
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: getComputedStyle(document.body).getPropertyValue('--text-secondary') } }, x: { ticks: { color: txtColor } } } }
     });
 }
 
 function init() {
     initTheme();
     populateGenres(games);
+    
+    // Восстанавливаем значения фильтров
+    document.getElementById('filterVerdict').value = currentFilter.verdict;
+    document.getElementById('search').value = currentFilter.search;
+    document.getElementById('sortBy').value = currentFilter.sort;
+    
     updateStats(games);
     filterAndRender();
     document.getElementById('closeReview').addEventListener('click', closeReview);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReview(); });
-    document.getElementById('reviewModal').addEventListener('click', (e) => { if (e.target.id === 'reviewModal') closeReview(); });
-    document.getElementById('filterVerdict').addEventListener('change', (e) => { currentFilter.verdict = e.target.value; filterAndRender(); });
-    document.getElementById('filterGenre').addEventListener('change', (e) => { currentFilter.genre = e.target.value; filterAndRender(); });
-    document.getElementById('search').addEventListener('input', (e) => { currentFilter.search = e.target.value.toLowerCase(); filterAndRender(); });
-    document.getElementById('sortBy').addEventListener('change', (e) => { currentFilter.sort = e.target.value; filterAndRender(); });
+    document.getElementById('reviewModal').addEventListener('click', (e) => { if (e.target === document.getElementById('reviewModal')) closeReview(); });
+    document.getElementById('filterVerdict').addEventListener('change', (e) => { currentFilter.verdict = e.target.value; saveFilter(); filterAndRender(); });
+    document.getElementById('filterGenre').addEventListener('change', (e) => { currentFilter.genre = e.target.value; saveFilter(); filterAndRender(); });
+    document.getElementById('search').addEventListener('input', (e) => { currentFilter.search = e.target.value.toLowerCase(); saveFilter(); filterAndRender(); });
+    document.getElementById('sortBy').addEventListener('change', (e) => { currentFilter.sort = e.target.value; saveFilter(); filterAndRender(); });
     console.log(`✅ Загружено ${games.length} игр`);
 }
 init();
