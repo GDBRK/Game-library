@@ -101,7 +101,6 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     color: var(--accent); text-decoration: none; font-weight: 500; cursor: pointer;
 }
 .review-btn:hover { text-decoration: underline; }
-/* 📄 Модальное окно обзора */
 #reviewModal {
     display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.9); z-index: 1000; overflow-y: auto;
@@ -125,7 +124,6 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     font-size: 0.95rem; font-weight: 600;
 }
 #closeReview:hover { opacity: 0.9; }
-/* ✅ ПУНКТ 1: Объединённый блок #reviewContent (было два дублирующих) */
 #reviewContent {
     font-family: 'Segoe UI', system-ui, sans-serif;
     font-size: 16px;
@@ -133,13 +131,10 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     color: var(--review-text);
     white-space: pre-wrap;
 }
-#reviewContent h1, #reviewContent h2, #reviewContent h3 {
-    color: var(--accent);
-    font-weight: 700;
-    margin: 1.5em 0 0.8em;
-}
 #reviewContent h2 {
     font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
     margin: 24px 0 12px;
     padding-bottom: 8px;
     border-bottom: 2px solid var(--border);
@@ -150,13 +145,11 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     color: var(--text);
     margin: 18px 0 10px;
 }
-#reviewContent p { margin: 10px 0; }
-#reviewContent ul, #reviewContent ol { margin: 0.8em 0; padding-left: 2em; }
-#reviewContent li { margin: 0.4em 0; }
 #reviewContent strong {
     color: var(--accent);
-    font-weight: 700;
+    font-weight: 600;
 }
+#reviewContent p { margin: 10px 0; }
 @media (max-width: 600px) {
     .meta { grid-template-columns: 1fr; }
     .filters { flex-direction: column; align-items: stretch; }
@@ -164,7 +157,6 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     .review-header { flex-direction: column; gap: 12px; align-items: flex-start; }
     .review-container { margin: 20px; padding: 20px; }
 }
-/* 🎮 Кнопка Steam */
 .steam-link {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 4px 10px; margin: 0 12px 8px;
@@ -182,7 +174,6 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
     color: #1a73e8; border-color: #d2e3fc;
 }
-/* 🎮 Обложки игр */
 .cover-wrapper {
     width: 100%; height: 400px; border-radius: 12px 12px 0 0;
     overflow: hidden; background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
@@ -200,7 +191,6 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     font-size: 4rem; font-weight: bold;
     color: rgba(255, 255, 255, 0.3); text-align: center; padding: 20px;
 }
-/* 🔥 Стили для вкладок */
 .tabs { display: flex; gap: 10px; margin-top: 20px; justify-content: center; }
 .tab-btn {
     padding: 12px 24px; background: var(--bg); color: var(--text);
@@ -212,7 +202,6 @@ h1 { font-size: 1.6rem; margin-bottom: 6px; }
     background: linear-gradient(135deg, var(--accent), var(--accent-hover));
     color: white; border-color: var(--accent);
 }
-/* 🔥 Стили для статистики */
 .stats-container { padding: 20px; animation: fadeIn 0.3s; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .stats-header { text-align: center; margin-bottom: 30px; }
@@ -306,8 +295,8 @@ const GAMES_DATA = [
 {name: 'Resident Evil 4 Remake Separate Ways', rating: 10, verdict: 'Пик', review: null, genre: 'ХОРРОР', date: '', hours: 32.9, achievements: '23/46', percent: 50, steamUrl: 'https://store.steampowered.com/app/2109300/Resident_Evil_4__Separate_Ways/'},
 {name: 'UNDERTALE', rating: 10, verdict: 'Пик', review: null, genre: 'RPG', date: '02.11.2024', hours: 11.6, achievements: '', percent: '', steamUrl: 'https://store.steampowered.com/app/391540/Undertale/', cover: 'https://cdn2.steamgriddb.com/thumb/aba1e5182d973f43f2b3fd755f8e2314.jpg'},
 {name: 'What Remains of Edith Finch', rating: 10, verdict: 'Пик', review: null, genre: 'СИМУЛЯТОР ХОДЬБЫ', date: '22.03.2026', hours: 1.8, achievements: '4/9', percent: 44, steamUrl: 'https://store.steampowered.com/app/501300/What_Remains_of_Edith_Finch/', cover: 'https://cdn2.steamgriddb.com/thumb/22dcf0f4f3413489593f19a6b7c3a25d.jpg'},
-{name: 'Batman Arkham City', rating: 10, verdict: 'Пик', review: null, genre: 'ЭКШЕН-ПРИКЛЮЧЕНИЕ, СТЕЛС', date: '', hours: 60, achievements: '53/64', percent: 83, steamUrl: 'https://store.steampowered.com/app/200260/Batman_Arkham_City__Game_of_the_Year_Edition/', cover: 'https://cdn2.steamgriddb.com/thumb/428631981b73923e80d40f1b4e7033e9.jpg'},
-{name: 'Batman Arkham Knight', rating: 10, verdict: 'Пик', review: null, genre: 'ЭКШЕН-ПРИКЛЮЧЕНИЕ, СТЕЛС', date: '', hours: 116.8, achievements: '113/113', percent: 100, steamUrl: 'https://store.steampowered.com/app/208650/Batman_Arkham_Knight/', cover: 'https://cdn2.steamgriddb.com/thumb/f84188cb2659a5c8c875d7f0e9fc847c.jpg'},
+{name: 'Batman Arkham City', rating: 10, verdict: 'Пик', review: null, genre: 'СТЕЛС-ЭКШЕН', date: '', hours: 60, achievements: '53/64', percent: 83, steamUrl: 'https://store.steampowered.com/app/200260/Batman_Arkham_City__Game_of_the_Year_Edition/', cover: 'https://cdn2.steamgriddb.com/thumb/428631981b73923e80d40f1b4e7033e9.jpg'},
+{name: 'Batman Arkham Knight', rating: 10, verdict: 'Пик', review: null, genre: 'СТЕЛС-ЭКШЕН', date: '', hours: 116.8, achievements: '113/113', percent: 100, steamUrl: 'https://store.steampowered.com/app/208650/Batman_Arkham_Knight/', cover: 'https://cdn2.steamgriddb.com/thumb/f84188cb2659a5c8c875d7f0e9fc847c.jpg'},
 {name: 'Resident Evil 2 Remake', rating: 8, verdict: 'Рекомендую', review: null, genre: 'ХОРРОР', date: '18.03.2026', hours: 12.6, achievements: '23/44', percent: 52, steamUrl: 'https://store.steampowered.com/app/883710/Resident_Evil_2/', cover: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/883710/library_600x900.jpg'},
 {name: 'Resident Evil 9 Requiem', rating: 8, verdict: 'Рекомендую', review: 'requiem', genre: 'ХОРРОР', date: '19.03.2026', hours: 33.6, achievements: '49/49', percent: 100, steamUrl: 'https://store.steampowered.com/app/3764200/Resident_Evil_Requiem/', cover: 'https://cdn2.steamgriddb.com/thumb/956adefb0eb473d0cd054107659ab6fd.jpg'},
 {name: 'Dispatch', rating: 7, verdict: 'Рекомендую', review: 'dispatch', genre: 'КИНО', date: '14.11.2025', hours: 8.6, achievements: '21/36', percent: 58, steamUrl: 'https://store.steampowered.com/app/2592160/Dispatch/?l=russian', cover: 'https://cdn2.steamgriddb.com/thumb/db711b17dab1a439337834705b2d6dfd.jpg'},
@@ -342,8 +331,8 @@ const GAMES_DATA = [
 {name: 'The Evil Within', rating: 0, verdict: 'Дроп', review: null, genre: 'ХОРРОР', date: '30.09.2025', hours: 1.9, achievements: '0/71', percent: 0, steamUrl: 'https://store.steampowered.com/app/268050/The_Evil_Within/?l=russian', cover: 'https://cdn2.steamgriddb.com/thumb/8dc4099e27a8e844b159341acde634bf.jpg'},
 {name: 'The First Berserker: Khazan', rating: 0, verdict: 'Не рекомендую', review: 'khazan', genre: 'SOULSLIKE', date: '21.05.2025', hours: 47.4, achievements: '43/57', percent: 75, steamUrl: 'https://store.steampowered.com/app/2680010/The_First_Berserker_Khazan/', cover: 'https://cdn2.steamgriddb.com/thumb/87f22ef7349f8bc783fbaecb30429e4b.jpg'},
 {name: 'The Last of Us Part II', rating: 0, verdict: 'Не рекомендую', review: 'tlou2', genre: 'ЭКШЕН-ПРИКЛЮЧЕНИЕ', date: '04.01.2026', hours: 21.1, achievements: '9/45', percent: 20, steamUrl: 'https://store.steampowered.com/app/2531310/The_Last_of_Us_Part_II_Remastered/', cover: 'https://cdn2.steamgriddb.com/thumb/f3949fa34208fe26a430aed32434ebc8.jpg'},
-{name: 'Batman Arkham Asylum', rating: null, verdict: 'Рекомендую', review: null, genre: 'ЭКШЕН-ПРИКЛЮЧЕНИЕ, СТЕЛС', date: '', hours: 14.7, achievements: '39/47', percent: 83, steamUrl: 'https://store.steampowered.com/app/35140/Batman_Arkham_Asylum_Game_of_the_Year_Edition/?l=russian&cc=lt', cover: 'https://cdn2.steamgriddb.com/thumb/69fd92bd85b2c2d1267e63ff1df624ae.jpg'},
-{name: 'Batman Arkham Origins', rating: null, verdict: 'Можно попробовать', review: null, genre: 'ЭКШЕН-ПРИКЛЮЧЕНИЕ, СТЕЛС', date: '', hours: 9.3, achievements: '15/60', percent: 25, steamUrl: 'https://store.steampowered.com/app/209000/Batman_Arkham_Origins/', cover: 'https://cdn2.steamgriddb.com/thumb/2a17dafef6f0b54770c97b59b51e28e2.jpg'},
+{name: 'Batman Arkham Asylum', rating: null, verdict: 'Рекомендую', review: null, genre: 'СТЕЛС-ЭКШЕН', date: '', hours: 14.7, achievements: '39/47', percent: 83, steamUrl: 'https://store.steampowered.com/app/35140/Batman_Arkham_Asylum_Game_of_the_Year_Edition/?l=russian&cc=lt', cover: 'https://cdn2.steamgriddb.com/thumb/69fd92bd85b2c2d1267e63ff1df624ae.jpg'},
+{name: 'Batman Arkham Origins', rating: null, verdict: 'Можно попробовать', review: null, genre: 'СТЕЛС-ЭКШЕН', date: '', hours: 9.3, achievements: '15/60', percent: 25, steamUrl: 'https://store.steampowered.com/app/209000/Batman_Arkham_Origins/', cover: 'https://cdn2.steamgriddb.com/thumb/2a17dafef6f0b54770c97b59b51e28e2.jpg'},
 {name: 'Celeste', rating: null, verdict: 'Дроп', review: 'celeste', genre: 'ПЛАТФОРМЕР', date: '22.09.2025', hours: 0.9, achievements: '1/32', percent: 3, steamUrl: 'https://store.steampowered.com/app/504230/Celeste/', cover: 'https://cdn2.steamgriddb.com/thumb/8c433a09bd26b943147c4d9bacb15efc.jpg'},
 {name: 'Firewatch', rating: null, verdict: null, review: null, genre: 'СИМУЛЯТОР ХОДЬБЫ', date: '', hours: '', achievements: '', percent: '', steamUrl: 'https://store.steampowered.com/app/383870/Firewatch/', cover: 'https://cdn2.steamgriddb.com/thumb/aa9264d85b7225106a396c7816efc645.jpg'},
 {name: 'Nioh 2', rating: null, verdict: 'Не рекомендую', review: null, genre: 'SOULSLIKE', date: '30.09.2025', hours: 3.5, achievements: '2/88', percent: 2, steamUrl: 'https://store.steampowered.com/app/1325200/_Complete_Edition/?l=russian&ref=vgtimes.ru', cover: 'https://cdn2.steamgriddb.com/thumb/fba516f9186e17b65a125e04d8502644.jpg'},
@@ -748,7 +737,6 @@ Bloodborne на ПК…
 let games = GAMES_DATA;
 let currentFilter = {verdict: '', genre: '', search: '', sort: 'date-desc'};
 
-// ✅ ПУНКТ 5: Добавлена проверка на null/undefined в начале функции
 function fmtVerdict(v) {
     if (!v) return '';
     const key = v.toLowerCase().trim();
@@ -759,7 +747,6 @@ function fmtVerdict(v) {
     return `<span class="verdict можно">${v}</span>`;
 }
 
-// ✅ ПУНКТ 3: Исправлен баг с fmtNum(0) — теперь корректно обрабатывает 0
 function fmtNum(val) {
     if (val === null || val === undefined || val === '') return '';
     const n = parseFloat(val);
@@ -770,14 +757,15 @@ function getRatingClass(rating) {
     if (rating === null || rating === undefined || isNaN(rating)) return 'empty';
     if (rating <= 4) return 'red';
     if (rating <= 6) return 'yellow';
-    // ✅ ДОП. ФИКС: 7-9 должны быть зелёными (было <= 8, из-за чего 9 становилась purple)
     if (rating <= 9) return 'green';
     return 'purple';
 }
 
 function getInitials(name) {
     if (!name) return '??';
-    return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    const words = name.split(' ').filter(w => w.length > 0);
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return words.map(w => w[0]).join('').toUpperCase().slice(0, 2);
 }
 
 function renderGames(list) {
@@ -791,8 +779,7 @@ function renderGames(list) {
         const card = document.createElement('div');
         card.className = 'card';
         const hours = g.hours ? `${fmtNum(g.hours)} ч` : '';
-        // ✅ ПУНКТ 6: Case-insensitive замена для жанров (работает и с "СТЕЛС", и со "Стелс", и со "стелс")
-        let displayGenre = (g.genre || '—').replace(/,\s*стелс/i, '').trim();
+        const displayGenre = g.genre || '—';
         const genreIcons = {
             'ХОРРОР': '👻', 'SOULSLIKE': '💀', 'RPG': '🛡️', 'JRPG': '🏯', 'ROUGELIKE': '🎲',
             'ЭКШЕН-ПРИКЛЮЧЕНИЕ': '🗡️', 'ЭКШЕН': '⚔️', 'КИНО': '🎬', 'ПЛАТФОРМЕР': '🏃',
@@ -830,7 +817,6 @@ function renderGames(list) {
     });
 }
 
-// ✅ ПУНКТ 4: Исправлен порядок замен переносов (сначала двойные, потом одинарные) + использован \n вместо literal newline
 function openReview(gameName, reviewKey) {
     const modal = document.getElementById('reviewModal');
     const titleEl = document.getElementById('reviewTitle');
@@ -871,10 +857,9 @@ function updateStats(list) {
 function populateGenres(list) {
     const select = document.getElementById('filterGenre');
     while (select.options.length > 1) select.remove(1);
-    // ✅ ПУНКТ 6: Case-insensitive замена + защита от null
     const genres = [...new Set(list.map(g => {
         if (!g.genre) return null;
-        return g.genre.replace(/,\s*стелс/i, '').trim();
+        return g.genre;
     }).filter(Boolean))].sort();
     genres.forEach(genre => {
         const opt = document.createElement('option');
@@ -921,10 +906,10 @@ function filterAndRender() {
 }
 
 function initTheme() {
-    const saved = localStorage.getItem('theme');
+    const saved = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    updateThemeIcon(saved);
     const toggle = document.getElementById('themeToggle');
-    if (saved) { document.documentElement.setAttribute('data-theme', saved); updateThemeIcon(saved); }
-    else { document.documentElement.setAttribute('data-theme', 'dark'); updateThemeIcon('dark'); }
     if (toggle) {
         toggle.addEventListener('click', () => {
             const current = document.documentElement.getAttribute('data-theme');
@@ -982,7 +967,6 @@ function renderStatistics() {
     document.getElementById('avgRating').textContent = avgRating + '/10';
     document.getElementById('avgAchievements').textContent = avgAchievements + '%';
     document.querySelectorAll('canvas').forEach(canvas => { const chart = Chart.getChart(canvas); if (chart) chart.destroy(); });
-    // График 1: Игры по жанрам
     const genreCount = {};
     games.forEach(g => { const genre = g.genre || 'Без жанра'; genreCount[genre] = (genreCount[genre] || 0) + 1; });
     new Chart(document.getElementById('genreChart'), {
@@ -990,7 +974,6 @@ function renderStatistics() {
         data: { labels: Object.keys(genreCount), datasets: [{ data: Object.values(genreCount), backgroundColor: ['#667eea','#764ba2','#f093fb','#4facfe','#43e97b','#fa709a','#fee140','#30cfd0','#a8edea','#fed6e3'] }] },
         options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: getComputedStyle(document.body).getPropertyValue('--text') } } } }
     });
-    // График 2: Распределение оценок
     const ratingRanges = { '0-2': 0, '3-4': 0, '5-6': 0, '7-8': 0, '9-10': 0 };
     ratedGames.forEach(g => {
         if (g.rating <= 2) ratingRanges['0-2']++;
@@ -1007,7 +990,6 @@ function renderStatistics() {
         data: { labels: Object.keys(ratingRanges), datasets: [{ label: 'Количество игр', data: Object.values(ratingRanges), backgroundColor: isDark ? 'rgba(124, 92, 255, 0.8)' : 'rgba(102, 126, 234, 0.8)' }] },
         options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: gridCol }, ticks: { color: txtColor } }, x: { grid: { display: false }, ticks: { color: txtColor } } } }
     });
-    // График 3: Игр пройдено по годам
     const yearCount = {};
     games.forEach(g => { if (g.date) { const year = g.date.split('.').pop(); yearCount[year] = (yearCount[year] || 0) + 1; } });
     new Chart(document.getElementById('yearChart'), {
@@ -1015,7 +997,6 @@ function renderStatistics() {
         data: { labels: Object.keys(yearCount).sort(), datasets: [{ label: 'Игр пройдено', data: Object.keys(yearCount).sort().map(y => yearCount[y]), borderColor: getThemeColor() === '#aaa' ? '#7c5cff' : '#667eea', backgroundColor: getThemeColor() === '#aaa' ? 'rgba(124, 92, 255, 0.2)' : 'rgba(102, 126, 234, 0.2)', fill: true, tension: 0.4 }] },
         options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: getGridColor() }, ticks: { color: getThemeColor() } }, x: { grid: { display: false }, ticks: { color: getThemeColor() } } } }
     });
-    // График 4: Часов по жанрам
     const genreHours = {};
     games.forEach(g => { const genre = g.genre || 'Без жанра'; genreHours[genre] = (genreHours[genre] || 0) + (parseFloat(g.hours) || 0); });
     new Chart(document.getElementById('hoursChart'), {
